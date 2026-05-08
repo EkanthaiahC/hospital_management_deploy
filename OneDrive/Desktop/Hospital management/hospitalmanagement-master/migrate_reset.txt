@@ -1,0 +1,24 @@
+1) Average couple of a age 20 years ago was 25 years. find the present average age of the family if they have a 3 years old daughter.
+
+		H+W=25(20 years back)
+		H+W/2=45
+		H+W=45*2=90
+		H+W+D=90+3=93/3=31//
+
+2) Average age of husband and wife was 23 years at the time of their marriage. After 5 years they have 1 year old son. find the present age of the family.
+
+		H+W=23
+		H+W=23+5=28(AFTER 5 YEARS)
+		H+W/2=28(2 MEMBERS)
+		H+W=28*2=56
+		H+W+5=56+1=57
+		H+W+S=57/3=19//
+
+3) Average age of husband, wife and son 3 years ago was 27 years and that of wife and son 5 years ago was 20 years. find the present age of husband.		
+		H+W+S=27 YEARS(3 YEARS BACK)
+		H+W+S=30
+		W+S=20 YEARS(5 BACK)
+		W+S=25
+		H+W+S=30*3=90 YEARS
+		W+S=25*2=50 YEARS
+		90-50=40YEARS//

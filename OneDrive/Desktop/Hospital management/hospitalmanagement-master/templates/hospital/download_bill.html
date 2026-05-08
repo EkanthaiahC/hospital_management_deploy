@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <style>
+    @page {
+      size: A4;
+      margin: 1.5cm;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      color: #333;
+      background: #fff;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      text-align: center;
+      padding: 20px 0 10px 0;
+      border-bottom: 3px solid #1a73e8;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      color: #1a73e8;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .section-title {
+      background: #1a73e8;
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 6px 12px;
+      margin: 16px 0 8px 0;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── TABLES ── */
+    .meta-table, .info-table {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .meta-table td, .info-table td {
+      padding: 4px 8px;
+      font-size: 13px;
+      vertical-align: top;
+    }
+
+    .label { color: #888; width: 140px; }
+    .value { color: #333; font-weight: bold; }
+
+    /* ── CHARGES TABLE ── */
+    .charges-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .charges-table thead tr {
+      background: #f0f4ff;
+    }
+
+    .charges-table thead td {
+      padding: 8px 12px;
+      font-weight: bold;
+      font-size: 13px;
+      color: #1a73e8;
+      border-bottom: 2px solid #1a73e8;
+    }
+
+    .charges-table tbody tr {
+      border-bottom: 1px solid #eee;
+    }
+
+    .charges-table tbody td {
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #444;
+    }
+
+    .amount {
+      text-align: right;
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* ── TOTAL ── */
+    .total-row {
+      width: 100%;
+      margin-top: 16px;
+      border-top: 3px solid #1a73e8;
+      padding-top: 10px;
+    }
+
+    .total-row table { width: 100%; }
+
+    .total-row td {
+      padding: 6px 12px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .total-label { color: #333; text-align: left; }
+    .total-value { color: #1a73e8; text-align: right; }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 10px;
+      border-top: 1px solid #eee;
+      font-size: 11px;
+      color: #aaa;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Hospital Management</h1>
+    <p>Official Patient Discharge Invoice</p>
+  </div>
+
+  <!-- DATES -->
+  <div class="section-title">Admission Details</div>
+  <table class="meta-table">
+    <tr>
+      <td class="label">Admit Date</td>
+      <td class="value">: {{admitDate}}</td>
+      <td class="label">Release Date</td>
+      <td class="value">: {{releaseDate}}</td>
+      <td class="label">Days Spent</td>
+      <td class="value">: {{daySpent}} Days</td>
+    </tr>
+  </table>
+
+  <!-- PATIENT INFO -->
+  <div class="section-title">Patient Information</div>
+  <table class="info-table">
+    <tr>
+      <td class="label">Patient Name</td>
+      <td class="value">: {{patientName}}</td>
+      <td class="label">Doctor Name</td>
+      <td class="value">: {{assignedDoctorName}}</td>
+    </tr>
+    <tr>
+      <td class="label">Mobile</td>
+      <td class="value">: {{mobile}}</td>
+      <td class="label">Address</td>
+      <td class="value">: {{address}}</td>
+    </tr>
+  </table>
+
+  <!-- SYMPTOMS -->
+  <div class="section-title">Disease and Symptoms</div>
+  <table class="info-table">
+    <tr>
+      <td style="padding: 6px 8px; color:#444;">{{symptoms}}</td>
+    </tr>
+  </table>
+
+  <!-- CHARGES -->
+  <div class="section-title">Charges Breakdown</div>
+  <table class="charges-table">
+    <thead>
+      <tr>
+        <td>Description</td>
+        <td class="amount">Amount (Rs.)</td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Room Charge ({{daySpent}} Days)</td>
+        <td class="amount">Rs. {{roomCharge}}</td>
+      </tr>
+      <tr>
+        <td>Doctor Fee</td>
+        <td class="amount">Rs. {{doctorFee}}</td>
+      </tr>
+      <tr>
+        <td>Medicine Cost</td>
+        <td class="amount">Rs. {{medicineCost}}</td>
+      </tr>
+      <tr>
+        <td>Other Charges</td>
+        <td class="amount">Rs. {{OtherCharge}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- TOTAL -->
+  <div class="total-row">
+    <table>
+      <tr>
+        <td class="total-label">Total Amount Payable</td>
+        <td class="total-value">Rs. {{total}} /-</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Thank you for trusting Hospital Management System for your healthcare needs.</p>
+    <p>This is a system-generated invoice. No signature required.</p>
+  </div>
+
+</body>
+</html>
